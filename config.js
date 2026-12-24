@@ -112,7 +112,7 @@ window.BIRTHDAY_CONFIG = {
     subheading: "Tap any Polaroid to see it closer with a little note.",
     memories: [
       {
-        src: "p1.png",
+        src: "P1.png",
         title: "First Golden Smile",
         date: "Favorite Frame",
         caption:
@@ -122,7 +122,7 @@ window.BIRTHDAY_CONFIG = {
         theme: "moon",
       },
       {
-        src: "p2.jpg",
+        src: "P2.jpg",
         title: "Dr. Shivani on Duty",
         date: "So Proud of You",
         caption:
@@ -132,7 +132,7 @@ window.BIRTHDAY_CONFIG = {
         theme: "stars",
       },
       {
-        src: "p3.jpg",
+        src: "P3.jpg",
         title: "Coffee & Long Talks",
         date: "Unfiltered Laughs",
         caption:
@@ -142,7 +142,7 @@ window.BIRTHDAY_CONFIG = {
         theme: "coffee",
       },
       {
-        src: "p4.jpg",
+        src: "P4.jpg",
         title: "Evening Sky Vibes",
         date: "Golden Hour",
         caption:
@@ -152,7 +152,7 @@ window.BIRTHDAY_CONFIG = {
         theme: "sunset",
       },
       {
-        src: "p5.jpg",
+        src: "P5.jpg",
         title: "Little Celebrations",
         date: "Pure Joy",
         caption:
@@ -162,7 +162,7 @@ window.BIRTHDAY_CONFIG = {
         theme: "spark",
       },
       {
-        src: "p6.jpg",
+        src: "P6.jpg",
         title: "Always Wishing You Well",
         date: "25 Dec 2026",
         caption:
