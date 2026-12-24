@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b1e" />
+    <title>Happy Birthday, Phugu ✨ | December 25, 2026</title>
+
+    <!-- Romantic Serif, Cursive & Clean Sans Google Fonts (with graceful system fallbacks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient 60fps Starfield, Bokeh Lights, Lanterns & Confetti Canvases -->
+    <canvas id="sky-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Lanterns & Hearts Layer (active after unlock) -->
+    <div id="floating-lanterns" class="floating-lanterns" aria-hidden="true"></div>
+
+    <!-- Corner Controls: Theme Switcher + Background Music Pill -->
+    <div class="corner-controls" role="region" aria-label="Experience controls">
+      <button
+        id="theme-toggle-btn"
+        class="control-pill"
+        type="button"
+        aria-label="Switch between Midnight and Candlelight theme"
+        title="Switch Midnight / Candlelight theme"
+      >
+        <span class="pill-icon" id="theme-icon" aria-hidden="true">🌙</span>
+        <span class="pill-label" id="theme-label">Midnight</span>
+      </button>
+
+      <button
+        id="music-toggle-btn"
+        class="control-pill is-hidden"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle birthday background music"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="pill-label" id="music-label">Music Off</span>
+      </button>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- Curtain / Starburst Transition Overlay -->
+    <div id="curtain-transition" class="curtain-transition" aria-hidden="true">
+      <div class="curtain-panel curtain-left"></div>
+      <div class="curtain-panel curtain-right"></div>
+      <div class="starburst-core">
+        <div class="starburst-ring"></div>
+        <div class="starburst-spark">✦</div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 0: 12:00 AM MIDNIGHT COUNTDOWN / ENTRY GATE
+         ===================================================================== -->
+    <section id="entry-gate" class="entry-gate" aria-label="Midnight Birthday Countdown">
+      <div class="gate-card glass-card">
+        <p class="eyebrow" id="gate-eyebrow"></p>
+        <h1 class="gate-title" id="gate-title"></h1>
+        <p class="gate-subtitle" id="gate-subtitle"></p>
+
+        <div class="countdown-grid" id="countdown-grid" aria-live="off">
+          <div class="time-box">
+            <span class="time-value" id="cd-days">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="cd-hours">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="cd-minutes">00</span>
+            <span class="time-unit">Mins</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-unit">Secs</span>
+          </div>
+        </div>
+
+        <div class="gate-actions">
+          <button id="unlock-now-btn" class="primary-btn is-hidden" type="button">
+            <span id="unlock-now-label">Open Your Surprise ✨</span>
+          </button>
+          <button id="preview-early-btn" class="preview-btn" type="button">
+            <span id="preview-early-label">Preview Early</span>
+            <span class="preview-spark" aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <p class="gate-footnote" id="gate-footnote"></p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN CELEBRATION EXPERIENCE (Revealed on 12:00 AM / Unlock)
+         ===================================================================== -->
+    <main id="surprise-main" class="surprise-main is-locked" aria-hidden="true">
+      <!-- 1. ANIMATED HERO REVEAL -->
+      <section id="hero" class="hero-section">
+        <!-- Hidden Wishing Star Easter Egg -->
+        <button
+          id="secret-star-btn"
+          class="secret-star-btn"
+          type="button"
+          aria-label="Tap the glowing secret star"
+          aria-expanded="false"
+          aria-controls="easter-egg-popup"
+        >
+          <span class="secret-star-aura" aria-hidden="true"></span>
+          <span class="secret-star-core" aria-hidden="true">✦</span>
+          <span class="secret-star-tooltip" id="secret-star-tooltip"></span>
+        </button>
+
+        <!-- Easter Egg Popover -->
+        <div
+          id="easter-egg-popup"
+          class="easter-egg-popup glass-card"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="easter-egg-title"
+          hidden
+        >
+          <button
+            id="close-easter-egg-btn"
+            class="icon-close-btn"
+            type="button"
+            aria-label="Close secret star note"
+          >
+            ✕
+          </button>
+          <h3 id="easter-egg-title" class="easter-egg-title"></h3>
+          <p id="easter-egg-message" class="easter-egg-message"></p>
+          <span id="easter-egg-footnote" class="easter-egg-footnote"></span>
+        </div>
+
+        <div class="hero-inner">
+          <div class="hero-badge" id="hero-badge"></div>
+          <h1 class="hero-title" id="hero-headline"></h1>
+          <p class="hero-subtitle">
+            <span id="typewriter-text"></span><span class="cursor" aria-hidden="true">|</span>
+          </p>
+
+          <a href="#timeline" class="scroll-indicator" id="scroll-indicator">
+            <span id="scroll-prompt"></span>
+            <span class="scroll-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE STORY TIMELINE (THE MIDNIGHT JOURNEY) -->
+      <section id="timeline" class="section-block timeline-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="timeline-eyebrow"></p>
+          <h2 class="section-title" id="timeline-heading"></h2>
+          <p class="section-subtitle" id="timeline-subheading"></p>
+        </div>
+
+        <div class="timeline-track" id="timeline-track">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+          </div>
+          <div id="timeline-items" class="timeline-items"></div>
+        </div>
+      </section>
+
+      <!-- 3. MEMORY GALLERY (POLAROID STYLE) -->
+      <section id="gallery" class="section-block gallery-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="gallery-eyebrow"></p>
+          <h2 class="section-title" id="gallery-heading"></h2>
+          <p class="section-subtitle" id="gallery-subheading"></p>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid"></div>
+      </section>
+
+      <!-- 3B. REASONS I ADORE YOU (POP THE HEARTS) -->
+      <section id="reasons-section" class="section-block reasons-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="reasons-eyebrow"></p>
+          <h2 class="section-title" id="reasons-heading"></h2>
+          <p class="section-subtitle" id="reasons-subheading"></p>
+        </div>
+
+        <div class="reasons-stage glass-card reveal-on-scroll">
+          <div id="reasons-hearts" class="reasons-hearts" role="group" aria-label="Heart reasons"></div>
+          <div id="reason-box" class="reason-box" aria-live="polite"></div>
+          <span id="reasons-counter" class="reasons-counter"></span>
+        </div>
+      </section>
+
+      <!-- 3C. TWO SIDE-BY-SIDE SCRATCH-TO-REVEAL GIFTS -->
+      <section id="gifts-section" class="section-block gifts-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="gifts-eyebrow"></p>
+          <h2 class="section-title" id="gifts-heading"></h2>
+          <p class="section-subtitle" id="gifts-subheading"></p>
+        </div>
+
+        <div id="scratch-gifts-grid" class="scratch-gifts-grid"></div>
+        <p id="gifts-footnote" class="gifts-footnote reveal-on-scroll"></p>
+      </section>
+
+      <!-- 4. INTERACTIVE VIRTUAL BIRTHDAY CAKE -->
+      <section id="cake-section" class="section-block cake-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="cake-eyebrow"></p>
+          <h2 class="section-title" id="cake-heading"></h2>
+          <p class="section-subtitle" id="cake-prompt"></p>
+        </div>
+
+        <div class="cake-stage glass-card reveal-on-scroll">
+          <div class="cake-wrapper" id="cake-wrapper">
+            <!-- Candles injected dynamically for exact configurable count -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles"></div>
+
+            <!-- Crafted SVG + CSS Layered Cake -->
+            <div class="cake-illustration" aria-hidden="true">
+              <div class="cake-tier cake-tier-top">
+                <div class="frosting-drip"></div>
+                <div class="cake-sprinkles"></div>
+              </div>
+              <div class="cake-tier cake-tier-bottom">
+                <div class="frosting-drip"></div>
+                <div class="cake-ribbon"></div>
+              </div>
+              <div class="cake-plate"></div>
+              <div class="cake-pedestal"></div>
+            </div>
+          </div>
+
+          <p class="cake-hint" id="cake-hint"></p>
+
+          <div class="cake-controls">
+            <button id="blow-candles-btn" class="blow-btn" type="button">
+              <span class="blow-progress" id="blow-progress" aria-hidden="true"></span>
+              <span class="blow-label" id="blow-btn-label">Hold to Blow Candles</span>
+            </button>
+          </div>
+
+          <div id="cake-wish-reveal" class="cake-wish-reveal" hidden>
+            <h3 id="cake-revealed-title" class="wish-title"></h3>
+            <p id="cake-revealed-subtitle" class="wish-subtitle"></p>
+            <button id="relight-btn" class="text-link-btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEALED BIRTHDAY LETTER -->
+      <section id="letter-section" class="section-block letter-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow" id="letter-eyebrow"></p>
+          <h2 class="section-title" id="letter-heading"></h2>
+        </div>
+
+        <div class="envelope-stage reveal-on-scroll">
+          <div class="envelope-container" id="envelope-container">
+            <div class="envelope" id="envelope">
+              <div class="envelope-back"></div>
+
+              <!-- Handwritten Letter Card Sliding Out -->
+              <article class="letter-paper" id="letter-paper" aria-label="Birthday Letter">
+                <div class="letter-inner">
+                  <p class="letter-date" id="letter-date"></p>
+                  <h3 class="letter-salutation" id="letter-salutation"></h3>
+                  <div class="letter-body" id="letter-body"></div>
+                  <p class="letter-closing" id="letter-closing"></p>
+                  <p class="letter-signature" id="letter-signature"></p>
+                </div>
+              </article>
+
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+
+              <button
+                id="wax-seal-btn"
+                class="wax-seal-btn"
+                type="button"
+                aria-label="Break wax seal and open birthday letter"
+              >
+                <span class="wax-seal-monogram" id="wax-seal-monogram">P</span>
+              </button>
+            </div>
+
+            <p class="envelope-prompt" id="envelope-prompt"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL SURPRISE CARD & REPLAY BUTTON -->
+      <section id="finale" class="section-block finale-section">
+        <div class="finale-card glass-card reveal-on-scroll">
+          <p class="eyebrow" id="finale-eyebrow"></p>
+          <h2 class="finale-heading" id="finale-heading"></h2>
+          <p class="finale-message" id="finale-message"></p>
+
+          <p id="hug-feedback" class="hug-feedback" aria-live="polite"></p>
+
+          <div class="finale-actions">
+            <button id="hug-spark-btn" class="primary-btn" type="button">
+              <span id="hug-btn-label"></span>
+            </button>
+            <button id="replay-btn" class="secondary-btn" type="button">
+              <span id="replay-btn-label"></span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p id="footer-note"></p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         POLAROID LIGHTBOX MODAL
+         ===================================================================== -->
+    <div
+      id="lightbox-modal"
+      class="lightbox-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-dialog">
+        <button
+          id="lightbox-close-btn"
+          class="lightbox-close"
+          type="button"
+          aria-label="Close photo viewer"
+        >
+          ✕
+        </button>
+
+        <button
+          id="lightbox-prev-btn"
+          class="lightbox-nav lightbox-prev"
+          type="button"
+          aria-label="Previous photo"
+        >
+          ‹
+        </button>
+
+        <div class="lightbox-polaroid">
+          <div class="lightbox-media" id="lightbox-media"></div>
+          <div class="lightbox-caption-wrap">
+            <span class="lightbox-date" id="lightbox-date"></span>
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+          </div>
+        </div>
+
+        <button
+          id="lightbox-next-btn"
+          class="lightbox-nav lightbox-next"
+          type="button"
+          aria-label="Next photo"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         LETTER PASSCODE POPUP MODAL
+         ===================================================================== -->
+    <div
+      id="passcode-modal"
+      class="passcode-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="passcode-title"
+      hidden
+    >
+      <div class="passcode-backdrop" id="passcode-backdrop"></div>
+      <form class="passcode-card glass-card" id="passcode-form" novalidate>
+        <button
+          id="passcode-close-btn"
+          class="icon-close-btn"
+          type="button"
+          aria-label="Close passcode prompt"
+        >
+          ✕
+        </button>
+
+        <div class="passcode-seal-icon" aria-hidden="true">🔐</div>
+        <h3 class="passcode-title" id="passcode-title"></h3>
+        <p class="passcode-subtitle" id="passcode-subtitle"></p>
+
+        <div class="passcode-input-wrap">
+          <input
+            id="passcode-input"
+            class="passcode-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="one-time-code"
+            placeholder="••••"
+            aria-label="4-digit numerical passcode"
+          />
+          <button
+            id="passcode-peek-btn"
+            class="passcode-peek-btn"
+            type="button"
+            aria-label="Show or hide passcode"
+            title="Show/Hide digits"
+          >
+            👁
+          </button>
+        </div>
+
+        <p class="passcode-error" id="passcode-error" role="alert" aria-live="assertive"></p>
+
+        <div class="keypad-grid" id="passcode-keypad" aria-label="Numeric keypad">
+          <button type="button" class="keypad-btn" data-digit="1">1</button>
+          <button type="button" class="keypad-btn" data-digit="2">2</button>
+          <button type="button" class="keypad-btn" data-digit="3">3</button>
+          <button type="button" class="keypad-btn" data-digit="4">4</button>
+          <button type="button" class="keypad-btn" data-digit="5">5</button>
+          <button type="button" class="keypad-btn" data-digit="6">6</button>
+          <button type="button" class="keypad-btn" data-digit="7">7</button>
+          <button type="button" class="keypad-btn" data-digit="8">8</button>
+          <button type="button" class="keypad-btn" data-digit="9">9</button>
+          <button type="button" class="keypad-btn keypad-action" data-action="clear">Clear</button>
+          <button type="button" class="keypad-btn" data-digit="0">0</button>
+          <button type="button" class="keypad-btn keypad-action" data-action="back" aria-label="Backspace">⌫</button>
+        </div>
+
+        <button id="passcode-submit-btn" class="primary-btn passcode-submit-btn" type="submit">
+          Unlock Letter ✨
+        </button>
+      </form>
+    </div>
+
+    <!-- Hidden Audio Element (Gracefully handled with Web Audio fallback if song.mp3 is absent) -->
+    <audio id="bg-music-audio" preload="none" loop></audio>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
